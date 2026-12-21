@@ -1,4 +1,4 @@
-# Home SOC Lab
+# Home SOC Lab Wazuh
 
 A home SOC (Security Operations Center) lab built in VirtualBox, with **Wazuh SIEM** monitoring a **Windows 11 endpoint**, attacked from **Kali Linux**, used to practice log analysis and incident triage.
 
