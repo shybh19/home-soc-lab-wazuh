@@ -9,7 +9,7 @@
 |**Activity Observed**|Brute-force login attempts (RDP)|
 |**Tool Used**|Hydra v9.7|
 |**Command**|`hydra -l Administrator -P /usr/share/wordlists/rockyou.txt rdp://10.0.2.4`|
-|**MITRE ATT\&CK**|T1110 — Brute Force (general technique); Wazuh's rule 60122 itself maps to T1531 — Account Access Removal (Impact)|
+|**MITRE ATT\&CK**|T1110.001 — Brute Force: Password Guessing; Wazuh's rule 60122 itself maps to T1531 — Account Access Removal (Impact)|
 
 ## 
 
