@@ -33,7 +33,7 @@ The alert that stood out was **"Multiple Windows Logon Failures"** (rule 60204, 
 The attacker-side and defender-side timestamps line up closely — the alerts fall inside the window Hydra was actively running, and the account lockout occurs right at the point Hydra's own run ended.
 
 **Screenshot — Kali attack output:**
-!\[Hydra output](hydra-kali-output.png)
+![Hydra output](hydra-kali-output.png)
 
 
 
@@ -69,19 +69,19 @@ Event detail (from the 4625 "An account failed to log on" event):
 
 
 **Screenshot — alert overview (events around the attack window):**
-!\[Wazuh alert overview](wazuh-events-overview.png)
+![Wazuh alert overview](wazuh-events-overview.png)
 
 
 
 **Screenshot — alert list filtered to the target agent (`agent.ip: 10.0.2.4`):**
-!\[Wazuh filtered by target](wazuh-filtered-by-target.png)
+![Wazuh filtered by target](wazuh-filtered-by-target.png)
 
 
 
 **Screenshot — expanded alert detail (event data fields):**
-!\[Wazuh alert detail 1](wazuh-alert-detail-1.png)
-!\[Wazuh alert detail 2](wazuh-alert-detail-2.png)
-!\[Wazuh alert detail 3](wazuh-alert-detail-3.png)
+![Wazuh alert detail 1](wazuh-alert-detail-1.png)
+![Wazuh alert detail 2](wazuh-alert-detail-2.png)
+![Wazuh alert detail 3](wazuh-alert-detail-3.png)
 
 ### 
 
