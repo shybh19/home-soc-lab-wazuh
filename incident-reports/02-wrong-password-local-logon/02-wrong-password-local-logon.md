@@ -32,12 +32,12 @@ The alerts here are the same rule as Incident 01 — **"Logon Failure – Unknow
 
 
 **Screenshot — lock screen showing incorrect password message:**
-!\[Wrong password lock screen](wrong-password-lockscreen.png)
+![Wrong password lock screen](wrong-password-lockscreen.png)
 
 
 
 **Screenshot — Wazuh alert list for this window:**
-!\[Wazuh alerts](wazuh-wrongpassword-alerts.png)
+![Wazuh alerts](wazuh-wrongpassword-alerts.png)
 
 ## 
 
@@ -75,9 +75,9 @@ Full event detail observed:
 
 
 **Screenshot — expanded alert detail:**
-!\[Wazuh alert detail 1](wazuh-wrongpassword-detail-1.png)
-!\[Wazuh alert detail 2](wazuh-wrongpassword-detail-2.png)
-!\[Wazuh alert detail 3](wazuh-wrongpassword-detail-3.png)
+![Wazuh alert detail 1](wazuh-wrongpassword-detail-1.png)
+![Wazuh alert detail 2](wazuh-wrongpassword-detail-2.png)
+![Wazuh alert detail 3](wazuh-wrongpassword-detail-3.png)
 
 ## 
 
