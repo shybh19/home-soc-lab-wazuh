@@ -99,11 +99,13 @@ Hydra's own output reported total failure — `[ERROR] freerdp: The connection f
 
 ## 
 
-## 5\. Impact Assessment
+## 5. Impact Assessment
 
-**Did any login succeed?** No — no Event ID 4624 ("successful logon") was observed in this window.
+**Did any login succeed?** No. No Event ID 4624 (successful logon) was observed in this window.
 
-**Real impact:** the Administrator account was **locked out** (rule 60115, level 9) as a direct result of the repeated failed attempts. No credential was compromised, but a legitimate administrator would have been locked out of the account — a genuine availability impact, not just log noise.
+**Impact:** No credential was compromised. Wazuh raised an account lockout alert (rule 60115, level 9), but the built-in Administrator account is disabled, so no legitimate user lost access.
+
+**Risk:** If the account were enabled and had a weak password, repeated guessing over RDP could lead to a compromise or lock out a legitimate administrator.
 
 ## 
 
