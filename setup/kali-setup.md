@@ -26,7 +26,7 @@ Plain NAT isolates each VM — they can reach the internet but not each other. F
 
 ## RAM Management
 
-1. Running all three VMs (Wazuh 4 GB + Windows 3–4 GB + Kali 1.5–2 GB) alongside the host's own usage on a 16 GB laptop.
+Running all three VMs (Wazuh 4 GB + Windows 3–4 GB + Kali 1.5–2 GB) alongside the host's own usage on a 16 GB laptop.
 
 ## 
 
