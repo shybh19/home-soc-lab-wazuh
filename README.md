@@ -36,7 +36,7 @@ All machines run on an isolated VirtualBox NAT Network, separate from the host m
 - Containing an active attack (firewall-level IP block) and verifying containment from the defender side rather than trusting attacker-side tool output
 - Performing eradication checks (accounts, scheduled tasks, services, registry run keys) to confirm no persistence was left behind
 - Writing a structured incident report covering the full lifecycle: detection, containment, eradication, recovery, and lessons learned
-- Writing a simulated SOC ticket and escalation note
+- Writing a simulated SOC ticket
 
 ## Setup Guides
 
