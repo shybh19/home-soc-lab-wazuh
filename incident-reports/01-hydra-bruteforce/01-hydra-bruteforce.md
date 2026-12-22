@@ -107,16 +107,50 @@ Hydra's own output reported total failure — `[ERROR] freerdp: The connection f
 
 ## 
 
-## 6\. Recommended Response
+## 6. Containment
 
-* Block source IP `10.0.2.15` at the network/firewall level.
-* Confirm the account lockout policy is working as intended (it triggered correctly here) and review whether the threshold is appropriately tuned — too low makes it easy to lock out a legitimate admin as a denial-of-service; too high allows more guesses.
-* Since the target is the built-in **Administrator** account, consider restricting or renaming it for remote access in a real deployment — it's the most commonly targeted account in brute-force attempts.
-* No password reset needed (no successful logon), but the lockout event itself should be logged and the affected account's owner notified in a real environment.
+Blocked the source IP with a Windows Firewall inbound rule on 2026-12-04:
 
-## 
+```powershell
+New-NetFirewallRule -DisplayName "Block-Kali-Attacker" -Direction Inbound -RemoteAddress 10.0.2.15 -Action Block
+```
 
-## 7\. Summary
+![Firewall rule created](firewall-rule-created.png)
+![Firewall rule verified](firewall-rule-verified.png)
 
-A brute-force attempt from `10.0.2.15` (Kali) targeted the Administrator account on `win11-victim` (`10.0.2.4`) via RDP. Despite Hydra's own output suggesting the attack failed to connect, Windows Security logs confirm repeated authentication failures and an eventual account lockout from the same source, in the same time window. Classified as a true positive, self-generated lab activity, with no credential compromise but a real availability impact (lockout). Follow-up: verify lockout-policy tuning and consider restricting direct Administrator RDP access.
+Reran Hydra to test the block. Wazuh showed no new events from 10.0.2.15. Hydra's errors alone do not prove the block worked, since it also reported errors during the original attack.
+
+![Hydra rerun after block](hydra-rerun-after-block.png)
+![Wazuh zero results after block](wazuh-zero-results-after-block.png)
+
+## 7. Eradication
+
+Checked local accounts, scheduled tasks, running services and registry Run keys. No signs of compromise or persistence were found.
+
+![Local accounts check](local-accounts-check.png)
+![Scheduled tasks check](scheduled-tasks-check.png)
+![Running services check](running-services-check.png)
+![Registry Run keys check](registry-run-keys-check.png)
+
+## 8. Recovery
+
+Confirmed the Wazuh agent was still running. No password reset was needed because no successful logon was observed.
+
+![Wazuh agent healthy](wazuh-agent-healthy.png)
+
+## 9. Recommendations
+
+- Review the account lockout threshold.
+- Limit RDP access to trusted hosts only.
+
+## 10. Lessons Learned
+
+- Defender logs can show activity that the attacker's tool output suggests never happened.
+- Verify containment from the SIEM, not only from the attacking machine.
+
+## 11. Summary
+
+A brute-force attempt from 10.0.2.15 targeted the Administrator account on win11-victim via RDP. No successful logon was observed. The source IP was blocked, and no persistence was found.
+
+
 
