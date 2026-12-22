@@ -39,5 +39,15 @@
 
 
 
-**Screenshots:** firewall-rule-created.png, firewall-rule-verified.png, hydra-rerun-after-block.png, wazuh-zero-results-after-block.png, local-accounts-check.png, scheduled-tasks-check.png, running-services-check.png, registry-run-keys-check.png, wazuh-agent-healthy.png
+**Screenshots:**
+
+![Firewall rule created](firewall-rule-created.png)
+![Firewall rule verified](firewall-rule-verified.png)
+![Hydra rerun after block](hydra-rerun-after-block.png)
+![Wazuh zero results after block](wazuh-zero-results-after-block.png)
+![Local accounts check](local-accounts-check.png)
+![Scheduled tasks check](scheduled-tasks-check.png)
+![Running services check](running-services-check.png)
+![Registry Run keys check](registry-run-keys-check.png)
+![Wazuh agent healthy](wazuh-agent-healthy.png)
 
